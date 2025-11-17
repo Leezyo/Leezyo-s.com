@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leezyo 创意抽象设计</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* 颜色变量 */
+        :root {
+            --primary: #165DFF;
+            --secondary: #B28DFF;
+            --light: #F5F7FF;
+            --dark: #2A2A42;
+            --white: #FFFFFF;
+        }
+        /* 组件样式 */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 4px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+        }
+
+        /* 导航栏 */
+        nav {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            background: var(--white);
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Banner区 */
+        .banner {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            background-color: var(--light);
+        }
+        .banner-content h1 {
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        .banner-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 作品展示区 */
+        .works {
+            padding: 100px 0;
+        }
+        .works-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .filter {
+            padding: 8px 16px;
+            border: 1px solid #E0E0E0;
+            border-radius: 4px;
+            background: var(--white);
+            color: var(--dark);
+            cursor: pointer;
+        }
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .work-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .work-card:hover {
+            transform: translateY(-5px);
+            border: 2px solid var(--secondary);
+        }
+        .work-img {
+            width: 100%;
+            height: 250px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        .work-info {
+            padding: 20px;
+        }
+        .work-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        .work-category {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 服务区 */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        .service-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .service-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* 关于&联系区 */
+        .about-contact {
+            padding: 100px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .about-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        .about-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-input {
+            padding: 12px 16px;
+            border: 1px solid #E0E0E0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .form-textarea {
+            padding: 12px 16px;
+            border: 1px solid #E0E0E0;
+            border-radius: 4px;
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 30px 0;
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .works-grid, .services-grid, .about-contact {
+                grid-template-columns: 1fr;
+            }
+            .banner-content h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>Leezyo Design</span>
+            </div>
+            <div class="nav-links">
+                <a href="#works">作品</a>
+                <a href="#services">服务</a>
+                <a href="#about">关于</a>
+                <a href="#contact">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner区 -->
+    <section class="banner">
+        <div class="banner-content">
+            <h1>创意抽象设计</h1>
+            <p>用线条与色彩定义想象，为您提供专业的创意设计指导与定制服务</p>
+            <a href="#works" class="btn">探索作品</a>
+        </div>
+    </section>
+
+    <!-- 作品展示区 -->
+    <section id="works" class="works">
+        <div class="container">
+            <div class="works-header">
+                <h2 class="section-title">精选作品</h2>
+                <select class="filter">
+                    <option>全部风格</option>
+                    <option>几何抽象</option>
+                    <option>色彩流体</option>
+                    <option>极简线条</option>
+                </select>
+            </div>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-img">作品1</div>
+                    <div class="work-info">
+                        <h3 class="work-title">几何狂想</h3>
+                        <p class="work-category">几何抽象 · 2024</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">作品2</div>
+                    <div class="work-info">
+                        <h3 class="work-title">紫蓝流体</h3>
+                        <p class="work-category">色彩流体 · 2024</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">作品3</div>
+                    <div class="work-info">
+                        <h3 class="work-title">极简线条</h3>
+                        <p class="work-category">极简线条 · 2024</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">作品4</div>
+                    <div class="work-info">
+                        <h3 class="work-title">星空漫游</h3>
+                        <p class="work-category">梦幻抽象 · 2024</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">作品5</div>
+                    <div class="work-info">
+                        <h3 class="work-title">城市脉络</h3>
+                        <p class="work-category">几何抽象 · 2024</p>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">作品6</div>
+                    <div class="work-info">
+                        <h3 class="work-title">色彩碰撞</h3>
+                        <p class="work-category">色彩流体 · 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务区 -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">设计服务</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✏️</div>
+                    <h3 class="service-title">创意指导</h3>
+                    <p class="service-desc">为您的设计项目提供专业创意方向指导，突破思维局限，打造独特设计理念。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3 class="service-title">定制设计</h3>
+                    <p class="service-desc">根据您的需求定制专属抽象设计作品，涵盖商业视觉、艺术装饰等多场景应用。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3 class="service-title">视觉优化</h3>
+                    <p class="service-desc">对现有设计作品进行视觉升级，提升色彩搭配、构图合理性与整体艺术质感。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于&联系区 -->
+    <section class="about-contact">
+        <div class="container">
+            <div id="about" class="about-content">
+                <h3>关于我</h3>
+                <p>Leezyo，专注创意抽象设计领域5年，擅长以蓝紫色调为基础，通过几何线条与流体色彩构建独特视觉语言。始终坚持极简设计理念，注重作品的专业性与艺术感，致力于为客户提供兼具创意与实用价值的设计解决方案。</p>
+                <p>合作理念：以客户需求为核心，用专业能力实现创意落地，让设计成为品牌与艺术的桥梁。</p>
+            </div>
+            <div id="contact" class="contact-content">
+                <h3 class="section-title">联系我</h3>
+                <form class="contact-form">
+                    <input type="text" class="form-input" placeholder="您的姓名" required>
+                    <input type="email" class="form-input" placeholder="您的邮箱" required>
+                    <textarea class="form-textarea" placeholder="您的需求描述" required></textarea>
+                    <button type="submit" class="btn">提交需求</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#">📷</a>
+                <a href="#">🔗</a>
+                <a href="#">✉️</a>
+            </div>
+            <p>© 2024 Leezyo Design. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
